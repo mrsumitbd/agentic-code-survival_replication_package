@@ -2,7 +2,7 @@
 
 Results directory: `expected_results/` (mode: expected (shipped outputs of the paper run)).
 
-**571 of 574 reproducible numbers match**, grouped in 197 statements: **196 of 197 statements match** (mismatch: 0, missing: 0, partial: 1; 0 of the matches need double rounding, see below). Not counted: 17 external, 0 pending.
+**563 of 566 reproducible numbers match**, grouped in 196 statements: **195 of 196 statements match** (mismatch: 0, missing: 0, partial: 1; 0 of the matches need double rounding, see below). Not counted: 17 external, 0 pending.
 
 An entry groups the numbers of one statement; it matches when every number matches after rounding to the precision printed in the paper. Status: match, mismatch, missing (output absent), partial (agrees, but not independently reproducible from the shipped data), external (AIDev release, literature or a design choice), pending (second rater).
 
@@ -29,13 +29,11 @@ An entry groups the numbers of one statement; it matches when every number match
 | Sec. 1 | Stack Overflow survey 2024 | 76% of respondents |  | external | literature |
 | Sec. 1 | GitClear changed lines | about 153 million changed lines from 2020 to 2023; less than two weeks |  | external | literature |
 | Sec. 1 | mined cohort | 2,802 merged PRs, 1,470 agent-attributed and 1,332 human, in 215 repositories | 2,802; 1,470; 1,332; 215 | match |  |
-| Sec. 1 (RQ1) | supervised-assistant HR | HR = 0.76 [0.65, 0.87] | 0.7566; 0.6546; 0.8746 | match |  |
-| Sec. 1 (RQ1) | Devin HR | HR = 0.95 | 0.9533 | match |  |
+| Sec. 1 (RQ1) | supervised-assistant lines: lower rate than human lines; hazard ratio | 24% lower rate; hazard ratio 0.76 | 24.335; 0.7566 | match |  |
 | Sec. 1 (RQ2) | Cramer's V | V = 0.080 | 0.07999 | match |  |
-| Sec. 1 (RQ2) | perfective, corrective, adaptive, preventive, other shares (agent vs. human) | 38.3% vs. 35.4%; 35.6% vs. 32.5%; 11.7% vs. 12.7%; 3.9% vs. 3.5%; 10.6% vs. 15.9% | 38.304; 35.352; 35.577; 32.483; 11.674; 12.722; 3.877; 3.533; 10.567; 15.910 | match |  |
-| Sec. 1 (RQ3) | token model AUC-ROC | AUC-ROC 0.70 | 0.6984 | match |  |
-| Sec. 1 (RQ3) | baseline AUC-ROC | AUC-ROC 0.78 | 0.7848 | match |  |
-| Sec. 1 (RQ3) | Macro F1 vs. chance | Macro F1 0.31 against 0.25 | 0.3124; 0.2455 | match |  |
+| Sec. 1 (RQ2) | bug fixes (corrective share), agent vs. human | 35.6% vs. 32.5% | 35.577; 32.483 | match |  |
+| Sec. 1 (RQ3) | token model AUC-ROC; baseline; Macro F1 vs. chance | AUC-ROC 0.70; (0.78); Macro F1 0.31, against 0.25 | 0.6984; 0.7848; 0.3124; 0.2455 | match | token model = random forest, the best model by AUC-PR |
+| Sec. 1 (contributions) | lines and PRs of the survival analysis | 648,959 lines from 2,794 merged PRs | 648,959; 2,794 | match |  |
 
 ## 2.1 Dataset
 
@@ -86,12 +84,13 @@ An entry groups the numbers of one statement; it matches when every number match
 | Sec. 2.1.5 | PRs in the second-rater sheet | 100 of the 325 PRs (31%) | 100; 325; 30.769 | match |  |
 | Sec. 2.1.5 | typical share for agreement; PRs needed | 10 to 25%; 62 PRs; kappa = 0.8 vs. 0.5 |  | external | literature |
 | Sec. 2.1.5 | Cohen's kappa between the two raters | kappa = 0.85 | 0.8504 | match |  |
-| Sec. 2.1.5 | agent label | 218 (67.1% [61.8, 72.0]) | 218; 67.077; 61.794; 71.961 | match |  |
+| Sec. 2.1.5 | agent label, with 95% Wilson interval | 218 (67.1% [61.8, 72.0]) | 218; 67.077; 61.794; 71.961 | match |  |
 | Sec. 2.1.5 | mixed, human, unclear labels | 71 (21.8%), 20 (6.2%), 16 (4.9%) | 71; 21.846; 20; 6.154; 16; 4.923 | match |  |
 | Sec. 2.1.5 | agent made substantive changes (agent or mixed) | 88.9% | 88.923 | match |  |
-| Sec. 2.1.5 | agent made substantive changes, mined cohort | 87.3% [82.3, 91.1] | 87.330; 82.298; 91.087 | match |  |
-| Sec. 2.1.5 | Devin | 98.4% of the 64 Devin PRs | 98.438; 64 | match |  |
-| Sec. 2.1.5 | supervised assistants | 82.8% [76.1, 87.9] of the 157 | 82.803; 76.135; 87.903; 157 | match |  |
+| Sec. 2.1.5 | audited PRs in the mined cohort | only 221 of them | 221 | match |  |
+| Sec. 2.1.5 | agent made substantive changes, among these 221 PRs | 87.3% [82.3, 91.1] | 87.330; 82.298; 91.087 | match |  |
+| Sec. 2.1.5 | Devin | 98.4% of 64 PRs | 98.438; 64 | match |  |
+| Sec. 2.1.5 | supervised assistants | 82.8% [76.1, 87.9] of 157 PRs | 82.803; 76.135; 87.903; 157 | match |  |
 | Sec. 2.1.5 | labeled human, mined cohort | 16 PRs | 16 | match |  |
 
 ## 2.2 Measuring survival
@@ -122,6 +121,7 @@ An entry groups the numbers of one statement; it matches when every number match
 | Where | What | Paper | Reproduced | Status | Note |
 |---|---|---|---|---|---|
 | Sec. 3.2 | RMST horizons and bootstrap | tau = 90 and 150 days; 1,000 repository bootstrap replicates | 90; 150; 1,000 | external | design choice; replicates read from results/rq1/rq1_line.json (consistent) |
+| Sec. 3.2 | RMST horizons: every unit is followed for at least 150 days | minimum follow-up >= 150 days | minimum follow-up 154.2 days | match |  |
 | Sec. 3.2 | sampled design | at most 20 source files per PR and 100 random lines per file |  | external | design choice |
 | Sec. 3.2 | PRs with an AIDev task type | 2,781 of our 2,794 PRs | 2,781; 2,794 | match |  |
 | Sec. 3.2 | modifying commits that belong to an AIDev PR | only 8.5% of the 5,600 commits | 8.464; 5,600 | match |  |
@@ -169,6 +169,8 @@ An entry groups the numbers of one statement; it matches when every number match
 | Sec. 3.3 | without weighting, no difference is significant | all unweighted line HRs p >= 0.05 | 0.49, 0.13, 0.82, 0.60, 0.47, 1.00 | match |  |
 | Sec. 3.3 | pooled Cox, primary design | HR = 0.89 [0.80, 1.00] | 0.8942; 0.8027; 0.9962 | match |  |
 | Sec. 3.3 | pooled Cox, unweighted lines with vendored paths | 0.76 [0.52, 1.10] | 0.7551; 0.5205; 1.0955 | match |  |
+| Sec. 3.3 | within-repository agent HR of the same two designs (primary; unweighted with vendored paths) | 0.83 and 0.92 | 0.8347; 0.9230 | match |  |
+| Sec. 3.3 | the pooled estimates differ in opposite directions | pooled > within (primary); pooled < within (unweighted with vendored) | 0.894 vs. 0.835; 0.755 vs. 0.923 | match |  |
 
 ## 3.3 Proportional hazards and RMST
 
@@ -212,7 +214,7 @@ An entry groups the numbers of one statement; it matches when every number match
 | Where | What | Paper | Reproduced | Status | Note |
 |---|---|---|---|---|---|
 | Sec. 3.3 | cohort PRs labeled human; human or unclear | 16; 28 | 16; 28 | match |  |
-| Sec. 3.3 | agent HR without them, against the primary estimate | 0.84 and 0.83, against 0.83 | 0.8352; 0.8309; 0.8347 | match |  |
+| Sec. 3.3 | agent HR without them, against the primary estimate | almost unchanged (0.84 and 0.83, compared with 0.83) | 0.8352; 0.8309; 0.8347 | match |  |
 | Sec. 3.3 | PRs labeled agent; HR | 136 audited PRs; 0.89 [0.64, 1.23] | 136; 0.8886; 0.6402; 1.2335 | match |  |
 | Sec. 3.3 | with file-history covariates: agent, supervised HR | 0.88 [0.79, 0.98]; 0.81 [0.70, 0.93] | 0.8787; 0.7889; 0.9788; 0.8066; 0.6987; 0.9312 | match |  |
 | Sec. 3.3 and 5.1 | share of the difference explained by the files | about a quarter | 27%, 29% (1 - HR scale, log scale) | match |  |
@@ -227,7 +229,7 @@ An entry groups the numbers of one statement; it matches when every number match
 | Sec. 3.3 | task-type mix, Cramer's V | Cramer's V = 0.12 | 0.1171 | match |  |
 | Sec. 3.3 | fixes: supervised vs. human PRs; features: Devin vs. human PRs | 41.3%, 35.0%; 47.3%, 39.5% | 41.327; 34.966; 47.330; 39.488 | match |  |
 | Sec. 3.3 | repository x task type: supervised, agent, Devin HR | 0.77 [0.65, 0.91]; 0.87 [0.78, 0.99]; 1.03 [0.87, 1.21] | 0.7676; 0.6504; 0.9058; 0.8746; 0.7750; 0.9869; 1.0266; 0.8717; 1.2090 | match |  |
-| Sec. 3.3 | repository x task type, unweighted: supervised HR | 0.77 [0.61, 0.96] | 0.7670; 0.6107; 0.9633 | match |  |
+| Sec. 3.3 | repository x task type, unweighted: even the supervised HR is significant | 0.77 [0.61, 0.96] | 0.7670; 0.6107; 0.9633 | match |  |
 | Sec. 3.3 | unweighted supervised difference significant within repository x task type | p < 0.05 | 0.023 | match |  |
 | Sec. 3.3 | supervised HR within fixes; within features | 0.75 [0.57, 0.98]; 0.82 [0.63, 1.06] | 0.7476; 0.5697; 0.9810; 0.8184; 0.6329; 1.0583 | match |  |
 
@@ -311,11 +313,10 @@ An entry groups the numbers of one statement; it matches when every number match
 | Sec. 5.3 | AUC-PR of a random classifier | about 80% of the files are modified | 79.748 | match |  |
 | Sec. 5.3 | logistic regression baseline | AUC-ROC 0.78, AUC-PR 0.93 | 0.7848; 0.9292 | match |  |
 | Sec. 5.3 | all files | 15,946 files (83.8% modified) | 15,946; 83.802 | match |  |
-| Sec. 5.3 | all files: random forest, XGBoost, CatBoost AUC-ROC | about 0.69 | 0.6973, 0.6938, 0.693 | match |  |
-| Sec. 5.3 | all files: baseline AUC-ROC | 0.75 | 0.7491 | match |  |
+| Sec. 5.3 | all files: best token models (random forest, XGBoost, CatBoost) AUC-ROC | about 0.69 | 0.6973, 0.6938, 0.693 | match |  |
+| Sec. 5.3 | all files: baseline AUC-ROC | the baseline 0.75 | 0.7491 | match |  |
 | Sec. 5.3 | tokens with the largest SHAP values | key, model, config, error, state | key, model, config, error, state | match |  |
 | Sec. 5.3 | LIME top tokens among the 50 highest SHAP | 46.9% | 46.900 | match |  |
-| Sec. 5.3 | LIME runtime per file | about 0.2 seconds | 0.210 | match | machine dependent |
 
 ## 5.3 RQ3a line localization
 
@@ -336,7 +337,6 @@ An entry groups the numbers of one statement; it matches when every number match
 | Sec. 5.3 | first-rank Macro F1 | about 0.31 | 0.3159, 0.3133, 0.3124 | match |  |
 | Sec. 5.3 | first-rank macro AUC-ROC | about 0.60 | 0.6049, 0.6063, 0.601 | match |  |
 | Sec. 5.3 | Macro F1 of the models outside the first Scott-Knott rank | 0.27 to 0.28 | 0.2700; 0.2800 | match | min and max of the mean Macro F1, rounded half-up from the raw values |
-| Sec. 5.3 | out of sample, XGBoost | 0.32 and 0.61 | 0.3204; 0.6050 | match |  |
 | Sec. 5.3 | all files: first Scott-Knott rank (Macro F1) | CatBoost alone | CatBoost | match |  |
 | Sec. 5.3 | all files: CatBoost | Macro F1 0.32, AUC-ROC 0.62 | 0.3226; 0.6153 | match |  |
 | Sec. 5.3 | SHAP order | file changes (3 months) first, open PRs second, file age third | file_modification_frequency_3m, project_open_prs_at_birth, file_age_days | match |  |
@@ -352,7 +352,6 @@ An entry groups the numbers of one statement; it matches when every number match
 | RQ2 summary box | Cramer's V; corrective shares | V = 0.080; 35.6% vs. 32.5% | 0.07999; 35.577; 32.483 | match |  |
 | Sec. 6.1 | difference largest after 90 days | HR lowest in the >90-day period | yes | match |  |
 | Sec. 6.2 | supervised-assistant vs. human lines in test files (PR-weighted) | 35.6% vs. 24.1% | 35.618; 24.144 | match |  |
-| Sec. 6.5 | Devin vs. human lines modified within two weeks | 12.0% vs. 9.6% | 11.952; 9.556 | match |  |
 | Sec. 7 | agent made substantive changes in the mined cohort | 87.3% | 87.330 | match |  |
 | Sec. 7 | second rater, Cohen's kappa | 100 PRs, kappa = 0.85 | 100; 0.8504 | match |  |
 | Sec. 7 | merge commit not located | 359 merged PRs | 359 | match |  |

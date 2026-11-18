@@ -43,7 +43,7 @@ Package paths (`data/`, `results/`; `RESULTS_DIR` and `TABLES_DIR` override them
 | `sk_esd.py` | Scott-Knott ESD test (port of the R package, parametric version) | `rq3a_sk_*.csv`, `rq3b_sk_*.csv` | Section 5.3 |
 | `d1_lr.py` | Logistic-regression baseline on file size and changes in the previous three months, same cross-validation | `d1_lr_size_history.json` | Section 5.3, Abstract |
 | `rq3_explain.py` | Out-of-sample SHAP and LIME of the best model (five repository folds) | `rq3a_explain_summary.json`, `rq3b_explain_summary.json` | Section 5.3 |
-| `lime_timed.py` | Runs `rq3_explain.py` and times the LIME explanations | `lime_runtime.json` | Section 5.3 |
+| `lime_timed.py` | Runs `rq3_explain.py` and times the LIME explanations | `lime_runtime.json` | Section 5.3 (explanations; the runtime is not reported) |
 | `rq3a_localize.py` | Line localization: scores each added line by the SHAP values of its tokens, compares with line length and random choice (`MAXF` caps the files per fold) | `rq3a_line_localization_summary.json` | Section 5.3 |
 | `rq3b_tournament.py` | RQ3b tournament on the process features with AutoSpearman, four time bins, Macro F1 and AUC-ROC | `rq32_process_tournament_{scores,summary}.csv`, `rq32_process_selected_features.json` | Section 5.3 |
 | `lime_analysis_rq32_binned_process.py` | LIME for the RQ3b models (used by `rq3_explain.py`) | | |

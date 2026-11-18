@@ -106,10 +106,10 @@ the paper's value, the reproduced value, and the status. The main sources are:
 | Section 3.3 (RQ1 text) | `rq1/rq1_line.json` (`A2` pooled, `A3` RMST and bootstrap, `A6` 14-day rates), `rq1/a4_ph_line.json`, `rq1/c1_calendar_line.json`, `rq1/a7_sub.json`, `rq1/a9.json`, `rq1/a_misc.json` (`A8`, `A10`, `A11`), `rq1/a14_tasktype.json` (task type), `rq2/a15_rq2_aidev_coverage.json` |
 | Table 4 (per agent) | `rq1/rq1_line.json` key `A5` |
 | Table 5 and Section 4.3 (RQ2) | `rq2/rq2_fb.json` |
-| Section 5.3 (RQ3a) | `rq3/rq3a_{agent,all}/results/` (`rq31_bow_tournament_summary_combined_count.csv`, `rq3a_sk_*.csv`, `d1_lr_size_history.json`, `rq3a_explain_summary.json`, `rq3a_line_localization_summary.json`, `lime_runtime.json`) |
+| Section 5.3 (RQ3a) | `rq3/rq3a_{agent,all}/results/` (`rq31_bow_tournament_summary_combined_count.csv`, `rq3a_sk_*.csv`, `d1_lr_size_history.json`, `rq3a_explain_summary.json`, `rq3a_line_localization_summary.json`) |
 | Section 5.3 (RQ3b) | `rq3/rq3b_{agent,all}/results/` (`rq32_process_tournament_summary.csv`, `rq3b_sk_*.csv`, `rq32_process_selected_features.json`, `rq3b_explain_summary.json`) |
 
-On the shipped `expected_results/`, the report gives 571 of 574 numbers matched (196 of 197 statements):
+On the shipped `expected_results/`, the report gives 563 of 566 numbers matched (195 of 196 statements):
 
 * One statement is partial. Step (5) of Table 1 (code ratio) is reproduced from the cohort list, because the
   per-repository code ratios of the final filtering run are not part of the package (see `data/README.md`).
@@ -136,7 +136,7 @@ The full-run times are those of the run behind the paper. The RQ3 models use all
 
 * Every random step has a fixed seed (42 for the cross-validation, SMOTE, the models and the explanation folds; 1 and
   5 for the bootstraps). With the pinned packages, a full run reproduces `expected_results/`. The LIME runtime per
-  explanation depends on the machine.
+  explanation (`lime_runtime.json`, not reported in the paper) depends on the machine.
 * The RQ3 tournaments write a checkpoint per fold (`results/rq3/*/results/ckpt*.jsonl`) and resume from it after an
   interruption. `reproduce.sh` removes the checkpoint when it reruns a tournament step.
 * The commit table (`data/tables/commits.parquet`) ships without author names and e-mail addresses, and personal

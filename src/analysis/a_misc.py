@@ -45,7 +45,8 @@ if 'A13' in which:
     ticks = [0, 60, 120, 180, 240, 300, 360]; rows = []; info = {}
     for g, c in cols:
         x = dp[dp.group == g]
-        k = KaplanMeierFitter(label=g).fit(x.duration_days, x.event, weights=x.w)
+        lab = 'Devin' if g.startswith('Devin') else g
+        k = KaplanMeierFitter(label=lab).fit(x.duration_days, x.event, weights=x.w)
         k.plot_survival_function(ax=ax, color=c, ci_show=False, linewidth=1.6)
         rows.append((g, [int((x.duration_days >= t).sum()) for t in ticks]))
         info[g] = dict(max_followup_days=float(x.duration_days.max()), last_day_at_risk=float(x.duration_days.max()))
@@ -62,10 +63,10 @@ if 'A13' in which:
         info[g].update(unw_largest_step_day=tu, unw_largest_step_size=float(du.max()), unw_step_top_pr=str(tpu.index[0]) if len(tpu) else None,
                        unw_step_top_pr_lines=int(tpu.iloc[0]) if len(tpu) else None)
     ax.set_xlabel('Days since merge'); ax.set_ylabel('Probability that a line is unmodified (PR-weighted)')
-    ax.set_xlim(0, 370); ax.set_ylim(0, 1.02); ax.legend(loc='lower left', frameon=False)
+    ax.set_xlim(0, 370); ax.set_ylim(0.5, 1.02); ax.legend(loc='lower left', frameon=False)
     hdr = 'Lines at risk, day'; W = max([len(hdr)] + [len(g) for g, _ in rows]) + 2
-    txt = f'{hdr:<{W}}' + ''.join(f'{t:>8d}' for t in ticks) + '\n' + '\n'.join(f'{g:<{W}}' + ''.join(f'{v:>8d}' for v in r) for g, r in rows)
-    ax.text(0.0, -0.2, txt, transform=ax.transAxes, fontsize=6.5, family='monospace', va='top')
+    txt = f'{hdr:<{W}}' + ''.join(f'{t:>8d}' for t in ticks) + '\n' + '\n'.join(f'{("Devin" if g.startswith("Devin") else g):<{W}}' + ''.join(f'{v:>8d}' for v in r) for g, r in rows)
+    ax.text(0.0, -0.2, txt, transform=ax.transAxes, fontsize=9, family='monospace', va='top')
     plt.tight_layout(); fig.savefig(fbc.out('figures', 'rq1_km_line_primary.pdf'), bbox_inches='tight'); fig.savefig(fbc.out('figures', 'rq1_km_line_primary.png'), dpi=150, bbox_inches='tight'); plt.close(fig)
     res['A13'] = dict(at_risk={g: dict(zip(map(str, ticks), r)) for g, r in rows}, info=info); save(); T('A13')
 

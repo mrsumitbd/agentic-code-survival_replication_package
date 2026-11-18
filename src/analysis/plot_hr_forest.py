@@ -67,7 +67,8 @@ ax.text(1.75, heads[0][0] + 0.25, 'modified sooner', ha='right', va='bottom', fo
 for s in ('top', 'right', 'left'):
     ax.spines[s].set_visible(False)
 hs = [plt.Line2D([], [], color=c, marker=m, ms=3.6, lw=0.9, label=n) for _, n, c, m in tiers]
-ax.legend(handles=hs, loc='upper center', bbox_to_anchor=(0.35, -0.16), ncol=3, frameon=False,
+hs.append(plt.Line2D([], [], color='0.4', marker='o', ms=3.6, mfc='white', mec='0.4', lw=0, label='Open marker: not significant'))
+ax.legend(handles=hs, loc='upper center', bbox_to_anchor=(0.35, -0.16), ncol=2, frameon=False,
           handlelength=1.4, columnspacing=1.0, fontsize=6.5)
 fig.savefig(os.path.join(H, 'rq1_hr_forest.pdf'), bbox_inches='tight')
 fig.savefig(os.path.join(H, 'rq1_hr_forest.png'), dpi=200, bbox_inches='tight')

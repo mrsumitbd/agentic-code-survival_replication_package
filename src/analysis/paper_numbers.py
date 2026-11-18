@@ -189,15 +189,17 @@ ext('Sec. 1', 'Stack Overflow survey 2024', '76% of respondents', 'literature')
 ext('Sec. 1', 'GitClear changed lines', 'about 153 million changed lines from 2020 to 2023; less than two weeks', 'literature')
 n('Sec. 1', 'mined cohort', '2,802 merged PRs, 1,470 agent-attributed and 1,332 human, in 215 repositories',
   lambda: [cs()['mined_cohort']['agent'] + cs()['mined_cohort']['human'], cs()['mined_cohort']['agent'], cs()['mined_cohort']['human'], cs()['mined_cohort']['repos']])
-n('Sec. 1 (RQ1)', 'supervised-assistant HR', 'HR = 0.76 [0.65, 0.87]', lambda: W('primary', 'supervised'))
-n('Sec. 1 (RQ1)', 'Devin HR', 'HR = 0.95', lambda: W('primary', 'devin')[:1])
+n('Sec. 1 (RQ1)', 'supervised-assistant lines: lower rate than human lines; hazard ratio', '24% lower rate; hazard ratio 0.76',
+  lambda: [100 * (1 - A1('primary')['within']['supervised']['hr']), A1('primary')['within']['supervised']['hr']])
 n('Sec. 1 (RQ2)', "Cramer's V", "V = 0.080", lambda: [rq2()['primary_word']['cramers_v']])
-n('Sec. 1 (RQ2)', 'perfective, corrective, adaptive, preventive, other shares (agent vs. human)', '38.3% vs. 35.4%; 35.6% vs. 32.5%; 11.7% vs. 12.7%; 3.9% vs. 3.5%; 10.6% vs. 15.9%',
-  lambda: sum([[rq2()['primary_word']['pct'][c]['Agent'], rq2()['primary_word']['pct'][c]['Human']] for c in ['Perfective', 'Corrective', 'Adaptive', 'Preventive', 'Other']], []))
-n('Sec. 1 (RQ3)', 'token model AUC-ROC', 'AUC-ROC 0.70', lambda: [tour_a('rq3a_agent').loc['RandomForest', 'auc_roc_mean']])
-n('Sec. 1 (RQ3)', 'baseline AUC-ROC', 'AUC-ROC 0.78', lambda: [lr('rq3a_agent')['auc_roc_mean']])
-n('Sec. 1 (RQ3)', 'Macro F1 vs. chance', 'Macro F1 0.31 against 0.25',
-  lambda: [tour_b('rq3b_agent').loc['RandomForest', 'macro_f1'], random_macro_f1()])
+n('Sec. 1 (RQ2)', 'bug fixes (corrective share), agent vs. human', '35.6% vs. 32.5%',
+  lambda: [rq2()['primary_word']['pct']['Corrective'][a] for a in ['Agent', 'Human']])
+n('Sec. 1 (RQ3)', 'token model AUC-ROC; baseline; Macro F1 vs. chance', 'AUC-ROC 0.70; (0.78); Macro F1 0.31, against 0.25',
+  lambda: [tour_a('rq3a_agent').loc['RandomForest', 'auc_roc_mean'], lr('rq3a_agent')['auc_roc_mean'],
+           tour_b('rq3b_agent').loc['RandomForest', 'macro_f1'], random_macro_f1()],
+  'token model = random forest, the best model by AUC-PR')
+n('Sec. 1 (contributions)', 'lines and PRs of the survival analysis', '648,959 lines from 2,794 merged PRs',
+  lambda: [A1('primary')['n'], A1('primary')['prs']])
 
 
 def J_aidev():
@@ -254,13 +256,14 @@ n('Sec. 2.1.5', 'PRs in the second-rater sheet', '100 of the 325 PRs (31%)',
   lambda: [J('audit/kappa.json')['second_rater_rows'], aud()['all']['n'], 100 * J('audit/kappa.json')['second_rater_rows'] / aud()['all']['n']])
 ext('Sec. 2.1.5', 'typical share for agreement; PRs needed', '10 to 25%; 62 PRs; kappa = 0.8 vs. 0.5', 'literature')
 n('Sec. 2.1.5', "Cohen's kappa between the two raters", "kappa = 0.85", lambda: [J('audit/kappa.json')['cohen_kappa']])
-n('Sec. 2.1.5', 'agent label', '218 (67.1% [61.8, 72.0])', lambda: [aud()['all']['agent'][0]] + [100 * x for x in aud()['all']['agent'][1:]])
+n('Sec. 2.1.5', 'agent label, with 95% Wilson interval', '218 (67.1% [61.8, 72.0])', lambda: [aud()['all']['agent'][0]] + [100 * x for x in aud()['all']['agent'][1:]])
 n('Sec. 2.1.5', 'mixed, human, unclear labels', '71 (21.8%), 20 (6.2%), 16 (4.9%)',
   lambda: [aud()['all']['mixed'][0], 100 * aud()['all']['mixed'][1], aud()['all']['human'][0], 100 * aud()['all']['human'][1], aud()['all']['unclear'][0], 100 * aud()['all']['unclear'][1]])
 n('Sec. 2.1.5', 'agent made substantive changes (agent or mixed)', '88.9%', lambda: [100 * aud()['all']['agent_or_mixed'][1]])
-n('Sec. 2.1.5', 'agent made substantive changes, mined cohort', '87.3% [82.3, 91.1]', lambda: [100 * x for x in A8('mined|all')['agent_or_mixed'][1:]])
-n('Sec. 2.1.5', 'Devin', '98.4% of the 64 Devin PRs', lambda: [100 * A8('mined|Devin (autonomous)')['agent_or_mixed'][1], A8('mined|Devin (autonomous)')['n']])
-n('Sec. 2.1.5', 'supervised assistants', '82.8% [76.1, 87.9] of the 157', lambda: [100 * x for x in A8('mined|Supervised assistants')['agent_or_mixed'][1:]] + [A8('mined|Supervised assistants')['n']])
+n('Sec. 2.1.5', 'audited PRs in the mined cohort', 'only 221 of them', lambda: [A8('mined|all')['n']])
+n('Sec. 2.1.5', 'agent made substantive changes, among these 221 PRs', '87.3% [82.3, 91.1]', lambda: [100 * x for x in A8('mined|all')['agent_or_mixed'][1:]])
+n('Sec. 2.1.5', 'Devin', '98.4% of 64 PRs', lambda: [100 * A8('mined|Devin (autonomous)')['agent_or_mixed'][1], A8('mined|Devin (autonomous)')['n']])
+n('Sec. 2.1.5', 'supervised assistants', '82.8% [76.1, 87.9] of 157 PRs', lambda: [100 * x for x in A8('mined|Supervised assistants')['agent_or_mixed'][1:]] + [A8('mined|Supervised assistants')['n']])
 n('Sec. 2.1.5', 'labeled human, mined cohort', '16 PRs', lambda: [A8('mined|all')['human'][0]])
 
 sec('2.2 Measuring survival')
@@ -288,6 +291,8 @@ n('Table 2 note', "Devin's largest PR", 'adds 41.6% of its lines', lambda: [100 
 sec('3 RQ1')
 ext('Sec. 3.2', 'RMST horizons and bootstrap', 'tau = 90 and 150 days; 1,000 repository bootstrap replicates', 'design choice; replicates read from results/rq1/rq1_line.json',
     lambda: [90, 150, rq1()['A3']['B']])
+cond('Sec. 3.2', 'RMST horizons: every unit is followed for at least 150 days', 'minimum follow-up >= 150 days',
+     lambda: (cs()['min_followup_days'] >= 150, f"minimum follow-up {cs()['min_followup_days']:.1f} days"))
 ext('Sec. 3.2', 'sampled design', 'at most 20 source files per PR and 100 random lines per file', 'design choice')
 n('Sec. 3.2', 'PRs with an AIDev task type', '2,781 of our 2,794 PRs', lambda: [tk()['prs'] - tk()['prs_without_type'], tk()['prs']])
 n('Sec. 3.2', 'modifying commits that belong to an AIDev PR', 'only 8.5% of the 5,600 commits', lambda: [a15()['covered_any_pct'], a15()['modifying_commits']])
@@ -340,6 +345,11 @@ cond('Sec. 3.3', 'without weighting, no difference is significant', 'all unweigh
               ', '.join(f"{A1(v)['within'][k]['p']:.2f}" for v in ['nv_unw', 'all_unw'] for k in ['agent', 'supervised', 'devin'])))
 n('Sec. 3.3', 'pooled Cox, primary design', 'HR = 0.89 [0.80, 1.00]', lambda: H(rq1()['A2_primary']))
 n('Sec. 3.3', 'pooled Cox, unweighted lines with vendored paths', '0.76 [0.52, 1.10]', lambda: H(rq1()['A2_all_unw']))
+n('Sec. 3.3', 'within-repository agent HR of the same two designs (primary; unweighted with vendored paths)', '0.83 and 0.92',
+  lambda: [A1('primary')['within']['agent']['hr'], A1('all_unw')['within']['agent']['hr']])
+cond('Sec. 3.3', 'the pooled estimates differ in opposite directions', 'pooled > within (primary); pooled < within (unweighted with vendored)',
+     lambda: (rq1()['A2_primary']['hr'] > A1('primary')['within']['agent']['hr'] and rq1()['A2_all_unw']['hr'] < A1('all_unw')['within']['agent']['hr'],
+              f"{rq1()['A2_primary']['hr']:.3f} vs. {A1('primary')['within']['agent']['hr']:.3f}; {rq1()['A2_all_unw']['hr']:.3f} vs. {A1('all_unw')['within']['agent']['hr']:.3f}"))
 sec('3.3 Proportional hazards and RMST')
 cond('Sec. 3.3', 'Schoenfeld test (unweighted model)', 'p < 0.001', lambda: (a4()['agent_unweighted']['is_agent']['p'] < 0.001, f"{a4()['agent_unweighted']['is_agent']['p']:.2g}"),
      'the weighted test is not usable (fractional weights are treated as frequencies); the unweighted model test is reported')
@@ -380,7 +390,7 @@ n('Sec. 3.3', 'substantial modification: Devin HR range', '0.93 to 1.01', lambda
 cond('Sec. 3.3', 'Devin does not differ at any theta', 'Devin p >= 0.05', lambda: (all(not sig(a7()[s]['within']['devin']) for s in SUB), f"min p {min(a7()[s]['within']['devin']['p'] for s in SUB):.3f}"))
 sec('3.3 Attribution, file history and repository activity')
 n('Sec. 3.3', 'cohort PRs labeled human; human or unclear', '16; 28', lambda: [A8('mined|all')['human'][0], A8('mined|all')['human'][0] + A8('mined|all')['unclear'][0]])
-n('Sec. 3.3', 'agent HR without them, against the primary estimate', '0.84 and 0.83, against 0.83',
+n('Sec. 3.3', 'agent HR without them, against the primary estimate', 'almost unchanged (0.84 and 0.83, compared with 0.83)',
   lambda: [A8('rq1_excl_human')['within']['agent']['hr'], A8('rq1_excl_human_unclear')['within']['agent']['hr'], A1('primary')['within']['agent']['hr']])
 n('Sec. 3.3', 'PRs labeled agent; HR', '136 audited PRs; 0.89 [0.64, 1.23]',
   lambda: [A8('rq1_agent_label_only_vs_all_human')['groups']['Agent (all)']['prs']] + H(A8('rq1_agent_label_only_vs_all_human')['within']['agent']))
@@ -406,7 +416,7 @@ n('Sec. 3.3', 'fixes: supervised vs. human PRs; features: Devin vs. human PRs', 
   lambda: [tk()['mix_pct']['Supervised assistants']['fix'], tk()['mix_pct']['Human']['fix'], tk()['mix_pct']['Devin (autonomous)']['feat'], tk()['mix_pct']['Human']['feat']])
 n('Sec. 3.3', 'repository x task type: supervised, agent, Devin HR', '0.77 [0.65, 0.91]; 0.87 [0.78, 0.99]; 1.03 [0.87, 1.21]',
   lambda: H(tk()['primary_slug_x_task']['supervised']) + H(tk()['primary_slug_x_task']['agent']) + H(tk()['primary_slug_x_task']['devin']))
-n('Sec. 3.3', 'repository x task type, unweighted: supervised HR', '0.77 [0.61, 0.96]', lambda: H(tk()['unweighted_slug_x_task']['supervised']))
+n('Sec. 3.3', 'repository x task type, unweighted: even the supervised HR is significant', '0.77 [0.61, 0.96]', lambda: H(tk()['unweighted_slug_x_task']['supervised']))
 cond('Sec. 3.3', 'unweighted supervised difference significant within repository x task type', 'p < 0.05',
      lambda: (sig(tk()['unweighted_slug_x_task']['supervised']), f"{tk()['unweighted_slug_x_task']['supervised']['p']:.3f}"))
 n('Sec. 3.3', 'supervised HR within fixes; within features', '0.75 [0.57, 0.98]; 0.82 [0.63, 1.06]',
@@ -483,12 +493,11 @@ n('Sec. 5.3', 'AUC-ROC of the other five models (MLP, SVM, logistic regression, 
 n('Sec. 5.3', 'AUC-PR of a random classifier', 'about 80% of the files are modified', lambda: [100 * lr('rq3a_agent')['pos_rate']])
 n('Sec. 5.3', 'logistic regression baseline', 'AUC-ROC 0.78, AUC-PR 0.93', lambda: [lr('rq3a_agent')['auc_roc_mean'], lr('rq3a_agent')['auc_pr_mean']])
 n('Sec. 5.3', 'all files', '15,946 files (83.8% modified)', lambda: [lr('rq3a_all')['n'], 100 * lr('rq3a_all')['pos_rate']])
-cond('Sec. 5.3', 'all files: random forest, XGBoost, CatBoost AUC-ROC', 'about 0.69', lambda: approx(0.68, 0.70)([tour_a('rq3a_all').loc[m, 'auc_roc_mean'] for m in ['RandomForest', 'XGBoost', 'CatBoost']]))
-n('Sec. 5.3', 'all files: baseline AUC-ROC', '0.75', lambda: [lr('rq3a_all')['auc_roc_mean']])
+cond('Sec. 5.3', 'all files: best token models (random forest, XGBoost, CatBoost) AUC-ROC', 'about 0.69', lambda: approx(0.68, 0.70)([tour_a('rq3a_all').loc[m, 'auc_roc_mean'] for m in ['RandomForest', 'XGBoost', 'CatBoost']]))
+n('Sec. 5.3', 'all files: baseline AUC-ROC', 'the baseline 0.75', lambda: [lr('rq3a_all')['auc_roc_mean']])
 cond('Sec. 5.3', 'tokens with the largest SHAP values', 'key, model, config, error, state',
      lambda: ([t['token'] for t in ex('rq3a_agent')['shap_top_tokens'][:5]] == ['key', 'model', 'config', 'error', 'state'], ', '.join(t['token'] for t in ex('rq3a_agent')['shap_top_tokens'][:5])))
 n('Sec. 5.3', 'LIME top tokens among the 50 highest SHAP', '46.9%', lambda: [100 * ex('rq3a_agent')['lime_tokens_in_shap_top50']])
-n('Sec. 5.3', 'LIME runtime per file', 'about 0.2 seconds', lambda: [J(r3('rq3a_agent', 'lime_runtime.json'))['seconds_per_explanation']], 'machine dependent')
 sec('5.3 RQ3a line localization')
 n('Sec. 5.3', 'localization data', '1,941 files from 109 repositories; 163,409 lines, 22.8% modified',
   lambda: [loc()['files'], loc()['repos'], loc()['lines'], 100 * loc()['line_mod_rate']])
@@ -507,7 +516,6 @@ cond('Sec. 5.3', 'first-rank macro AUC-ROC', 'about 0.60', lambda: approx(0.59, 
 n('Sec. 5.3', 'Macro F1 of the models outside the first Scott-Knott rank', '0.27 to 0.28',
   lambda: [half_up(v, 2) for v in (lambda o: [min(o), max(o)])(tour_b('rq3b_agent').loc[sorted(set(tour_b('rq3b_agent').index) - sk('rq3b_agent', 'rq3b_sk_macro_f1.csv')), 'macro_f1'])],
   'min and max of the mean Macro F1, rounded half-up from the raw values')
-n('Sec. 5.3', 'out of sample, XGBoost', '0.32 and 0.61', lambda: [ex('rq3b_agent')['oos']['macro_f1'], ex('rq3b_agent')['oos']['auc_roc']])
 cond('Sec. 5.3', 'all files: first Scott-Knott rank (Macro F1)', 'CatBoost alone',
      lambda: (sk('rq3b_all', 'rq3b_sk_macro_f1.csv') == {'CatBoost'}, ', '.join(sorted(sk('rq3b_all', 'rq3b_sk_macro_f1.csv')))))
 n('Sec. 5.3', 'all files: CatBoost', 'Macro F1 0.32, AUC-ROC 0.62', lambda: [tour_b('rq3b_all').loc['CatBoost', 'macro_f1'], tour_b('rq3b_all').loc['CatBoost', 'auc_roc']])
@@ -536,7 +544,6 @@ cond('Sec. 6.1', 'difference largest after 90 days', 'HR lowest in the >90-day p
      lambda: (min(['0_14', '14_90', '90_9999'], key=lambda p: a4()['time_split'][f'agent_{p}']['is_agent']['hr']) == '90_9999', 'yes'))
 n('Sec. 6.2', 'supervised-assistant vs. human lines in test files (PR-weighted)', '35.6% vs. 24.1%',
   lambda: [P(a9()['line']['desc']['Supervised assistants']['test']), P(a9()['line']['desc']['Human']['test'])])
-n('Sec. 6.5', 'Devin vs. human lines modified within two weeks', '12.0% vs. 9.6%', lambda: [P(rq1()['A6'][g]['prw']) for g in ['Devin (autonomous)', 'Human']])
 n('Sec. 7', 'agent made substantive changes in the mined cohort', '87.3%', lambda: [100 * A8('mined|all')['agent_or_mixed'][1]])
 n('Sec. 7', "second rater, Cohen's kappa", '100 PRs, kappa = 0.85', lambda: [J('audit/kappa.json')['joined'], J('audit/kappa.json')['cohen_kappa']])
 n('Sec. 7', 'merge commit not located', '359 merged PRs', lambda: [cs()['merge_not_found']])
